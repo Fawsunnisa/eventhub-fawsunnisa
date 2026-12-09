@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub</title>
+</head>
+<body>
+
+  <header>
+    <a href="/">EventHub</a>
+    <nav>
+      <ul>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/bookings">My bookings</a></li>
+        <li><a href="/favourites">Favourites (2)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero & Search -->
+    <section>
+      <p>WORKSHOPS · CONCERTS · MEETUPS ACROSS SRI LANKA</p>
+      <h1>Find something worth showing up for this weekend.</h1>
+      <p>Browse local events, save the ones you like and book a seat in under a minute.</p>
+
+      <form action="/search" method="get">
+        <label for="search-input">Search by event, venue or city</label>
+        <input id="search-input" name="q" type="text" placeholder="Search by event, venue or city" />
+
+        <label for="city-select">City</label>
+        <select id="city-select" name="city">
+          <option value="all">All cities</option>
+          <option value="colombo">Colombo</option>
+          <option value="galle">Galle</option>
+          <option value="kandy">Kandy</option>
+          <option value="negombo">Negombo</option>
+          <option value="jaffna">Jaffna</option>
+        </select>
+
+        <button type="submit">Find events</button>
+      </form>
+    </section>
+
+    <!-- Categories -->
+    <section>
+      <h2>Browse by category</h2>
+      <ul>
+        <li><a href="/categories/tech">Tech — 12 events</a></li>
+        <li><a href="/categories/music">Music — 8 events</a></li>
+        <li><a href="/categories/workshops">Workshops — 15 events</a></li>
+        <li><a href="/categories/business">Business — 6 events</a></li>
+        <li><a href="/categories/food">Food — 9 events</a></li>
+      </ul>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section>
+      <h2>Coming up this month</h2>
+      <a href="/events">See all events →</a>
+
+      <article>
+        <span>Tech</span>
+        <button type="button" aria-label="Save React Colombo Meetup to favourites">♡</button>
+        <p><time datetime="2026-12-12T18:00">FRI, 12 DEC · 6:00 PM</time></p>
+        <h3><a href="/events/react-colombo-meetup">React Colombo Meetup</a></h3>
+        <p>Trace Expert City, Colombo</p>
+        <p>LKR 1,500 · 48 seats left</p>
+      </article>
+
+      <article>
+        <span>Workshop</span>
+        <button type="button" aria-label="Save Galle Fort Photo Walk to favourites">♡</button>
+        <p><time datetime="2026-12-13T07:00">SAT, 13 DEC · 7:00 AM</time></p>
+        <h3><a href="/events/galle-fort-photo-walk">Galle Fort Photo Walk</a></h3>
+        <p>Clock Tower, Galle Fort</p>
+        <p>LKR 2,500 · Only 6 seats left</p>
+      </article>
+
+      <article>
+        <span>Music</span>
+        <button type="button" aria-label="Save Kandy Drummers Live to favourites">♡</button>
+        <p><time datetime="2026-12-13T19:30">SAT, 13 DEC · 7:30 PM</time></p>
+        <h3><a href="/events/kandy-drummers-live">Kandy Drummers Live</a></h3>
+        <p>Lakeside Hall, Kandy</p>
+        <p>LKR 3,000 · 120 seats left</p>
+      </article>
+
+      <article>
+        <span>Business</span>
+        <button type="button" aria-label="Save Startup Pitch Night to favourites">♡</button>
+        <p><time datetime="2026-12-16T18:30">TUE, 16 DEC · 6:30 PM</time></p>
+        <h3><a href="/events/startup-pitch-night">Startup Pitch Night</a></h3>
+        <p>Innovation Hub, Colombo 03</p>
+        <p>Free · Sold out</p>
+      </article>
+
+      <article>
+        <span>Workshop</span>
+        <button type="button" aria-label="Save Watercolour for Beginners to favourites">♡</button>
+        <p><time datetime="2026-12-20T10:00">SAT, 20 DEC · 10:00 AM</time></p>
+        <h3><a href="/events/watercolour-for-beginners">Watercolour for Beginners</a></h3>
+        <p>Beach Road Studio, Negombo</p>
+        <p>LKR 3,500 · 14 seats left</p>
+      </article>
+
+      <article>
+        <span>Food</span>
+        <button type="button" aria-label="Save Jaffna Food Festival to favourites">♡</button>
+        <p><time datetime="2026-12-21T16:00">SUN, 21 DEC · 4:00 PM</time></p>
+        <h3><a href="/events/jaffna-food-festival">Jaffna Food Festival</a></h3>
+        <p>Old Park, Jaffna</p>
+        <p>LKR 500 · 300 seats left</p>
+      </article>
+    </section>
+
+    <!-- Host CTA -->
+    <aside>
+      <h2>Running an event?</h2>
+      <p>List it on EventHub and reach people near you.</p>
+      <a href="/contact">Contact us</a>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EventHub. All rights reserved.</p>
+    <nav aria-label="Footer Navigation">
+      <ul>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/bookings">My bookings</a></li>
+        <li><a href="/favourites">Favourites</a></li>
+        <li><a href="/contact">Contact us</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+</body>
+</html>
