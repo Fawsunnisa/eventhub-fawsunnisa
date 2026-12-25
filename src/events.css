@@ -1,0 +1,344 @@
+/* Header */
+.header {
+    background-color: white;
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--ink);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 600;
+}
+
+/* Hero section */
+.hero {
+    background-color: var(--primary);
+    color: white;
+    padding: 55px 8% 65px;
+}
+
+.hero-small {
+    color: var(--primary-tint);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    max-width: 600px;
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-text {
+    max-width: 500px;
+    color: #E0F2F1;
+    margin-bottom: 24px;
+}
+
+/* Search form */
+.search-form {
+    background-color: white;
+    max-width: 600px;
+    padding: 6px;
+    border-radius: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-form input,
+.search-form select {
+    padding: 12px;
+    border: none;
+    outline: none;
+    background-color: white;
+}
+
+.search-form button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+/* Common section */
+.section {
+    padding: 40px 8%;
+}
+
+.section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Categories */
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.category {
+    padding: 16px;
+    min-height: 100px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.category-icon {
+    font-size: 22px;
+}
+
+.tech {
+    background-color: var(--primary-tint);
+    color: var(--primary-dark);
+}
+
+.music {
+    background-color: var(--music);
+    color: #3730A3;
+}
+
+.workshop {
+    background-color: var(--workshop);
+    color: #92400E;
+}
+
+.business {
+    background-color: var(--business);
+    color: #334155;
+}
+
+.food {
+    background-color: var(--food);
+    color: #9F1239;
+}
+
+/* Events heading */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.section-heading a {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Event cards */
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.event-card {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.event-image {
+    height: 130px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tech-image {
+    background-color: var(--primary-tint);
+    color: var(--primary-dark);
+}
+
+.workshop-image {
+    background-color: var(--workshop);
+    color: #92400E;
+}
+
+.music-image {
+    background-color: var(--music);
+    color: #3730A3;
+}
+
+.business-image {
+    background-color: var(--business);
+    color: #334155;
+}
+
+.food-image {
+    background-color: var(--food);
+    color: #9F1239;
+}
+
+/* Event image labels */
+.event-category {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.event-image button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.ticket-icon {
+    font-size: 36px;
+}
+
+/* Event information */
+.event-info {
+    padding: 12px;
+}
+
+.event-date {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.event-info h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.event-info h3 a:hover {
+    color: var(--primary);
+}
+
+.venue {
+    color: var(--ink-muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.event-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.few-seats {
+    color: #92400E;
+    background-color: var(--warning);
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.sold-out {
+    background-color: var(--ink);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+/* Host section */
+.host-section {
+    margin: 0 8% 45px;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.host-section h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.host-section p {
+    color: var(--ink-muted);
+    font-size: 14px;
+}
+
+.host-section a {
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Footer */
+.footer {
+    background-color: white;
+    border-top: 1px solid var(--border);
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink-muted);
+    font-size: 12px;
+}
+
+.footer ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
