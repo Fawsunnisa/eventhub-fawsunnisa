@@ -1,0 +1,81 @@
+/* EventHub colours and design values */
+
+:root {
+    /* Main colours */
+    --primary: #0F766E;
+    --primary-dark: #115E59;
+    --primary-tint: #CCFBF1;
+    --primary-wash: #F0FDFA;
+
+    --ink: #0F172A;
+    --ink-muted: #475569;
+    --border: #E2E8F0;
+    --surface: #F8FAFC;
+
+    --accent: #EA580C;
+    --success: #15803D;
+    --error: #B91C1C;
+    --warning: #FFEDD5;
+
+    /* Category colours */
+    --music: #E0E7FF;
+    --workshop: #FEF3C7;
+    --business: #E2E8F0;
+    --food: #FCE7E7;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* Font sizes */
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 24px;
+    --text-2xl: 32px;
+    --text-3xl: 48px;
+
+    /* Rounded corners */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-full: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.10);
+}
+
+/* Basic page styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    background-color: var(--surface);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
