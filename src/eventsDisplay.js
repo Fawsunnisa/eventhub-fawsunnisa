@@ -2,11 +2,15 @@ import { getEvents } from './api/eventsApi.js';
 
 // Format event date
 function formatDate(date) {
-  return new Date(date).toLocaleDateString('en-US', {
+  const eventDate = new Date(date);
+
+  return eventDate.toLocaleString('en-US', {
     weekday: 'short',
     day: '2-digit',
-    month: 'short'
-  });
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit'
+  }).toUpperCase();
 }
 
 // Create an event card
@@ -17,9 +21,17 @@ function createEventCard(event) {
   const image = document.createElement('div');
   image.className = 'event-image';
 
+  image.classList.add(event.category.toLowerCase() + '-image');
+
   const category = document.createElement('span');
   category.className = 'event-category';
   category.textContent = event.category;
+
+  const ticket = document.createElement('span');
+  ticket.className = 'ticket-icon';
+  ticket.textContent = '🎟️';
+
+  image.append(category, ticket);
 
   const info = document.createElement('div');
   info.className = 'event-info';
@@ -53,18 +65,75 @@ function createEventCard(event) {
   const seats = document.createElement('span');
   const seatsLeft = event.seatsTotal - event.seatsBooked;
 
-  seats.textContent = seatsLeft > 0
-    ? seatsLeft + ' seats left'
-    : 'Sold out';
+  if (seatsLeft > 0) {
+    seats.textContent = seatsLeft + ' seats left';
+  } else {
+    seats.textContent = 'Sold out';
+    seats.className = 'sold-out';
+  }
 
   price.append(priceText, seats);
   info.append(date, title, venue, price);
-  card.append(image, category, info);
+  card.append(image, info);
 
   return card;
 }
 
-// Display events from API
+// Search and filter events
+function filterEvents(events) {
+  const search = document.querySelector('#search-input')
+    .value.toLowerCase();
+
+  const category = document.querySelector('#category-select').value;
+  const city = document.querySelector('#city-select').value;
+  const dateFrom = document.querySelector('#date-from').value;
+  const dateTo = document.querySelector('#date-to').value;
+
+  const eventList = document.querySelector('.event-list');
+  const status = document.querySelector('#event-status');
+
+  if (dateFrom && dateTo && dateFrom > dateTo) {
+    status.textContent = 'Please select a valid date range.';
+    eventList.replaceChildren(status);
+    return;
+  }
+
+  const filteredEvents = events.filter(function(event) {
+    const titleMatches = event.title.toLowerCase().includes(search);
+
+    const categoryMatches = category === 'all' ||
+      event.category.toLowerCase() === category.toLowerCase();
+
+    const cityMatches = city === 'all' ||
+      event.city.toLowerCase() === city.toLowerCase();
+
+    const eventDate = new Date(event.date);
+
+    const fromMatches = !dateFrom ||
+      eventDate >= new Date(dateFrom + 'T00:00:00');
+
+    const toMatches = !dateTo ||
+      eventDate <= new Date(dateTo + 'T23:59:59');
+
+    return titleMatches && categoryMatches && cityMatches &&
+      fromMatches && toMatches;
+  });
+
+  eventList.replaceChildren();
+
+  if (filteredEvents.length === 0) {
+    status.textContent = 'No events found.';
+    eventList.appendChild(status);
+    return;
+  }
+
+  filteredEvents.forEach(function(event) {
+    const card = createEventCard(event);
+    eventList.appendChild(card);
+  });
+}
+
+// Load events from API
 export async function showEvents() {
   const eventList = document.querySelector('.event-list');
   const status = document.querySelector('#event-status');
@@ -74,18 +143,39 @@ export async function showEvents() {
   try {
     const events = await getEvents();
 
-    eventList.replaceChildren();
+    const form = document.querySelector('#search-form');
 
-    if (events.length === 0) {
-      status.textContent = 'No events available.';
-      eventList.appendChild(status);
-      return;
-    }
-
-    events.forEach(function(event) {
-      const card = createEventCard(event);
-      eventList.appendChild(card);
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      filterEvents(events);
     });
+
+    document.querySelector('#search-input')
+      .addEventListener('input', function() {
+        filterEvents(events);
+      });
+
+    document.querySelector('#category-select')
+      .addEventListener('change', function() {
+        filterEvents(events);
+      });
+
+    document.querySelector('#city-select')
+      .addEventListener('change', function() {
+        filterEvents(events);
+      });
+
+    document.querySelector('#date-from')
+      .addEventListener('change', function() {
+        filterEvents(events);
+      });
+
+    document.querySelector('#date-to')
+      .addEventListener('change', function() {
+        filterEvents(events);
+      });
+
+    filterEvents(events);
 
   } catch (error) {
     status.textContent = 'Unable to load events. Please try again.';
