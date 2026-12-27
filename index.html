@@ -38,6 +38,7 @@
         <label class="sr-only" for="search-input">
           Search by event, venue or city
         </label>
+
         <input
           id="search-input"
           name="q"
@@ -46,6 +47,7 @@
         />
 
         <label class="sr-only" for="city-select">City</label>
+
         <select id="city-select" name="city">
           <option value="all">All cities</option>
           <option value="colombo">Colombo</option>
@@ -99,127 +101,9 @@
       </div>
 
       <div class="event-list">
-
-        <!-- Event 1 -->
-        <article class="event-card">
-          <div class="event-image tech-image">
-            <span class="event-category">Tech</span>
-            <button type="button" aria-label="Save React Colombo Meetup to favourites">♡</button>
-            <span class="ticket-icon" aria-hidden="true">💻</span>
-          </div>
-          <div class="event-info">
-            <p class="event-date">
-              <time datetime="2026-12-12T18:00">FRI, 12 DEC · 6:00 PM</time>
-            </p>
-            <h3><a href="/events/react-colombo-meetup">React Colombo Meetup</a></h3>
-            <p class="venue">Trace Expert City, Colombo</p>
-            <div class="event-price">
-              <span>LKR 1,500</span>
-              <span class="few-seats">48 seats left</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Event 2 -->
-        <article class="event-card">
-          <div class="event-image workshop-image">
-            <span class="event-category">Workshop</span>
-            <button type="button" aria-label="Save Galle Fort Photo Walk to favourites">♡</button>
-            <span class="ticket-icon" aria-hidden="true">📷</span>
-          </div>
-          <div class="event-info">
-            <p class="event-date">
-              <time datetime="2026-12-13T07:00">SAT, 13 DEC · 7:00 AM</time>
-            </p>
-            <h3><a href="/events/galle-fort-photo-walk">Galle Fort Photo Walk</a></h3>
-            <p class="venue">Clock Tower, Galle Fort</p>
-            <div class="event-price">
-              <span>LKR 2,500</span>
-              <span class="few-seats">Only 6 seats left</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Event 3 -->
-        <article class="event-card">
-          <div class="event-image music-image">
-            <span class="event-category">Music</span>
-            <button type="button" aria-label="Save Kandy Drummers Live to favourites">♡</button>
-            <span class="ticket-icon" aria-hidden="true">🥁</span>
-          </div>
-          <div class="event-info">
-            <p class="event-date">
-              <time datetime="2026-12-13T19:30">SAT, 13 DEC · 7:30 PM</time>
-            </p>
-            <h3><a href="/events/kandy-drummers-live">Kandy Drummers Live</a></h3>
-            <p class="venue">Lakeside Hall, Kandy</p>
-            <div class="event-price">
-              <span>LKR 3,000</span>
-              <span>120 seats left</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Event 4 -->
-        <article class="event-card">
-          <div class="event-image business-image">
-            <span class="event-category">Business</span>
-            <button type="button" aria-label="Save Startup Pitch Night to favourites">♡</button>
-            <span class="ticket-icon" aria-hidden="true">💡</span>
-          </div>
-          <div class="event-info">
-            <p class="event-date">
-              <time datetime="2026-12-16T18:30">TUE, 16 DEC · 6:30 PM</time>
-            </p>
-            <h3><a href="/events/startup-pitch-night">Startup Pitch Night</a></h3>
-            <p class="venue">Innovation Hub, Colombo 03</p>
-            <div class="event-price">
-              <span>Free</span>
-              <span class="sold-out">Sold out</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Event 5 -->
-        <article class="event-card">
-          <div class="event-image workshop-image">
-            <span class="event-category">Workshop</span>
-            <button type="button" aria-label="Save Watercolour for Beginners to favourites">♡</button>
-            <span class="ticket-icon" aria-hidden="true">🎨</span>
-          </div>
-          <div class="event-info">
-            <p class="event-date">
-              <time datetime="2026-12-20T10:00">SAT, 20 DEC · 10:00 AM</time>
-            </p>
-            <h3><a href="/events/watercolour-for-beginners">Watercolour for Beginners</a></h3>
-            <p class="venue">Beach Road Studio, Negombo</p>
-            <div class="event-price">
-              <span>LKR 3,500</span>
-              <span>14 seats left</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Event 6 -->
-        <article class="event-card">
-          <div class="event-image food-image">
-            <span class="event-category">Food</span>
-            <button type="button" aria-label="Save Jaffna Food Festival to favourites">♡</button>
-            <span class="ticket-icon" aria-hidden="true">🍜</span>
-          </div>
-          <div class="event-info">
-            <p class="event-date">
-              <time datetime="2026-12-21T16:00">SUN, 21 DEC · 4:00 PM</time>
-            </p>
-            <h3><a href="/events/jaffna-food-festival">Jaffna Food Festival</a></h3>
-            <p class="venue">Old Park, Jaffna</p>
-            <div class="event-price">
-              <span>LKR 500</span>
-              <span>300 seats left</span>
-            </div>
-          </div>
-        </article>
-
+        <p id="event-status" role="status" aria-live="polite">
+          Loading events...
+        </p>
       </div>
     </section>
 
