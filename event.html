@@ -3,102 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>React Colombo Meetup | EventHub</title>
+  <title>Event Details | EventHub</title>
 </head>
 <body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="header">
     <a href="/" class="logo">EventHub</a>
     <nav aria-label="Main Navigation">
       <ul class="nav-links">
-        <li><a href="/events">Events</a></li>
+        <li><a href="/">Events</a></li>
         <li><a href="/bookings">My bookings</a></li>
         <li><a href="/favourites">Favourites</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="section">
-      <p><a href="/">Home</a> / <a href="/events">Events</a> / React Colombo Meetup</p>
 
-      <p class="event-date">TECH EVENT</p>
+      <p><a href="/">Home</a> / Events / Event Details</p>
 
-      <h1>React Colombo Meetup</h1>
+      <p id="event-status" role="status">Loading event...</p>
 
-      <p>Connect with React developers, learn new skills and share ideas with the local developer community.</p>
+      <div id="event-details" hidden>
 
-      <div class="event-image tech-image">
-        <span class="ticket-icon" aria-hidden="true">💻</span>
-      </div>
+        <p class="event-date" id="event-category"></p>
 
-      <h2>About this event</h2>
-      <p>
-        Join developers and technology enthusiasts for an evening of
-        learning, networking and discussions about React development.
-      </p>
+        <h1 id="event-title"></h1>
 
-      <h2>Event details</h2>
-      <p><strong>Date:</strong> Friday, 12 December 2026</p>
-      <p><strong>Time:</strong> 6:00 PM</p>
-      <p><strong>Venue:</strong> Trace Expert City, Colombo</p>
-      <p><strong>Category:</strong> Technology</p>
+        <p id="event-description"></p>
 
-      <aside class="host-section">
-        <div>
-          <h2>Ticket information</h2>
-          <p>LKR 1,500 per person</p>
-          <p>48 seats left</p>
+        <div class="event-image tech-image">
+          <span class="ticket-icon" aria-hidden="true">🎟️</span>
         </div>
-        <a href="#booking">Book Now</a>
-      </aside>
 
-      <section id="booking" class="section">
-    <h2>Book your tickets</h2>
-    <p>Fill in your details to reserve your seat.</p>
+        <h2>About this event</h2>
+        <p id="event-about"></p>
 
-    <form id="booking-form" action="#" method="post">
+        <h2>Event details</h2>
+        <p><strong>Date:</strong> <span id="event-date"></span></p>
+        <p><strong>Time:</strong> <span id="event-time"></span></p>
+        <p><strong>Venue:</strong> <span id="event-venue"></span></p>
+        <p><strong>Category:</strong> <span id="event-category-detail"></span></p>
 
-      <div class="form-group">
-        <label for="full-name">Full Name</label>
-        <input
-          type="text"
-          id="full-name"
-          name="fullName"
-          autocomplete="name"
-          required
-        />
+        <aside class="host-section">
+          <div>
+            <h2>Ticket information</h2>
+            <p id="event-price"></p>
+            <p id="event-seats"></p>
+          </div>
+          <a href="#booking">Book Now</a>
+        </aside>
+
+        <section id="booking" class="section">
+          <h2>Book your tickets</h2>
+          <p>Fill in your details to reserve your seat.</p>
+
+          <form id="booking-form" action="#" method="post">
+            <div class="form-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" name="fullName"
+                autocomplete="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email"
+                autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tickets">Number of Tickets</label>
+              <input type="number" id="tickets" name="tickets"
+                min="1" value="1" required />
+            </div>
+
+            <button type="submit">Confirm Booking</button>
+          </form>
+        </section>
+
       </div>
-
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          autocomplete="email"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="tickets">Number of Tickets</label>
-        <input
-          type="number"
-          id="tickets"
-          name="tickets"
-          min="1"
-          max="48"
-          value="1"
-          required
-        />
-      </div>
-
-      <button type="submit">Confirm Booking</button>
-
-    </form>
-  </section>
-
     </section>
   </main>
 
@@ -106,7 +92,7 @@
     <p>&copy; 2026 EventHub. All rights reserved.</p>
     <nav aria-label="Footer Navigation">
       <ul>
-        <li><a href="/events">Events</a></li>
+        <li><a href="/">Events</a></li>
         <li><a href="/bookings">My bookings</a></li>
         <li><a href="/contact">Contact us</a></li>
       </ul>
@@ -114,5 +100,7 @@
   </footer>
 
   <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/eventDetail.js"></script>
+
 </body>
 </html>
