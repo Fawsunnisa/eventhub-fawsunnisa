@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favourites | EventHub</title>
+
+  <link rel="stylesheet" href="/src/tokens.css">
+  <link rel="stylesheet" href="/src/events.css">
+  <link rel="stylesheet" href="/src/responsive.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="/" class="logo">EventHub</a>
+
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="/">Events</a></li>
+        <li><a href="favourites.html" aria-current="page">Favourites</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="favourites-section">
+      <h1>My Favourites</h1>
+      <p class="favourites-description">Events you have saved.</p>
+
+      <p id="favourites-status" role="status" aria-live="polite">
+        Loading favourites...
+      </p>
+
+      <div id="favourites-list" class="event-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/favourites.js"></script>
+
+</body>
+</html>

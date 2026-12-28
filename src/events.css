@@ -376,4 +376,33 @@
     gap: 20px;
     list-style: none;
 }
+/* Favourites page */
+.favourites-section {
+    padding: 40px 8%;
+}
 
+.favourites-section h1 {
+    font-size: 28px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.favourites-description {
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+}
+
+.remove-favourite {
+    background-color: var(--primary-wash);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary-tint);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.remove-favourite:hover {
+    background-color: var(--primary-tint);
+}

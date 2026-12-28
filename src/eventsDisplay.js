@@ -1,5 +1,27 @@
 import { getEvents } from './api/eventsApi.js';
 
+// Get saved favourites
+function getFavourites() {
+  return JSON.parse(localStorage.getItem('favourites')) || [];
+}
+
+// Save or remove a favourite
+function toggleFavourite(eventId, button) {
+  let favourites = getFavourites();
+
+  if (favourites.includes(eventId)) {
+    favourites = favourites.filter(function(id) {
+      return id !== eventId;
+    });
+    button.textContent = '♡ Add to Favourites';
+  } else {
+    favourites.push(eventId);
+    button.textContent = '♥ Remove Favourite';
+  }
+
+  localStorage.setItem('favourites', JSON.stringify(favourites));
+}
+
 // Format event date
 function formatDate(date) {
   const eventDate = new Date(date);
@@ -20,7 +42,6 @@ function createEventCard(event) {
 
   const image = document.createElement('div');
   image.className = 'event-image';
-
   image.classList.add(event.category.toLowerCase() + '-image');
 
   const category = document.createElement('span');
@@ -72,8 +93,21 @@ function createEventCard(event) {
     seats.className = 'sold-out';
   }
 
+  // Favourite button
+  const favouriteButton = document.createElement('button');
+  const favourites = getFavourites();
+
+  favouriteButton.type = 'button';
+  favouriteButton.textContent = favourites.includes(event.id)
+    ? '♥ Remove Favourite'
+    : '♡ Add to Favourites';
+
+  favouriteButton.addEventListener('click', function() {
+    toggleFavourite(event.id, favouriteButton);
+  });
+
   price.append(priceText, seats);
-  info.append(date, title, venue, price);
+  info.append(date, title, venue, price, favouriteButton);
   card.append(image, info);
 
   return card;
