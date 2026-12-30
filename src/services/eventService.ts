@@ -1,3 +1,4 @@
+import type { Booking } from '../types/booking';
 import type { Event } from '../types/event';
 
 const API_URL = 'http://localhost:3000';
@@ -63,4 +64,13 @@ export async function updateEventSeats(
   if (!response.ok) {
     throw new Error('Unable to update seats');
   }
+}
+export async function getBookings(): Promise<Booking[]> {
+  const response = await fetch(`${API_URL}/bookings`);
+
+  if (!response.ok) {
+    throw new Error('Failed to load bookings');
+  }
+
+  return response.json();
 }

@@ -1,15 +1,14 @@
 export interface Event {
-  id: number;
+  id: string;
   title: string;
   description: string;
   date: string;
-  time: string;
   venue: string;
   city: string;
   category: string;
   price: number;
-  image: string;
+  imageUrl?: string;
   seatsTotal: number;
-seatsBooked: number;
-currency: string;
+  seatsBooked: number;
+  currency: string;
 }

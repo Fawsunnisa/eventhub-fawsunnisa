@@ -1,4 +1,5 @@
 
+import { Link } from 'react-router-dom';
 import type { Event } from '../types/event';
 
 interface EventCardProps {
@@ -17,41 +18,50 @@ function EventCard({ event }: EventCardProps) {
         : category.includes('food')
           ? 'bg-food text-rose-800'
           : 'bg-primary-tint text-primary-dark';
-          const formattedDate = new Date(event.date).toLocaleDateString('en-US', {
-  weekday: 'short',
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
+
+  const formattedDate = new Date(event.date).toLocaleDateString('en-US', {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+const formattedTime = new Date(event.date).toLocaleTimeString('en-US', {
+  hour: '2-digit',
+  minute: '2-digit',
 });
-
   return (
-    <article className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
-      <div className={`relative flex h-32 items-center justify-center ${imageClass}`}>
-        <span className="text-4xl" aria-hidden="true">🎟️</span>
+    <Link
+      to={`/events/${event.id}`}
+      className="block overflow-hidden rounded-xl border border-border bg-white shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary"
+    >
+      <article>
+        <div className={`relative flex h-32 items-center justify-center ${imageClass}`}>
+          <span className="text-4xl" aria-hidden="true">🎟️</span>
 
-        <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold">
-          {event.category}
-        </span>
-      </div>
-
-      <div className="p-4">
-        <p className="mb-2 text-xs font-bold text-primary">
-         {formattedDate} · {event.time}
-        </p>
-
-        <h3 className="mb-2 text-base font-bold">{event.title}</h3>
-
-        <p className="mb-3 text-sm text-muted">
-          {event.venue}, {event.city}
-        </p>
-
-        <p className="mb-3 text-sm">{event.description}</p>
-
-        <div className="text-sm font-bold">
-          LKR {event.price}
+          <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold">
+            {event.category}
+          </span>
         </div>
-      </div>
-    </article>
+
+        <div className="p-4">
+          <p className="mb-2 text-xs font-bold text-primary">
+            {formattedDate} · {formattedTime}
+          </p>
+
+          <h3 className="mb-2 text-base font-bold">{event.title}</h3>
+
+          <p className="mb-3 text-sm text-muted">
+            {event.venue}, {event.city}
+          </p>
+
+          <p className="mb-3 text-sm">{event.description}</p>
+
+          <div className="text-sm font-bold">
+            LKR {event.price}
+          </div>
+        </div>
+      </article>
+    </Link>
   );
 }
 
