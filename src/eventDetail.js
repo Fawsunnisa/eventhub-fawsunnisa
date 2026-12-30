@@ -49,7 +49,7 @@ async function showEvent() {
     document.querySelector('#event-seats').textContent =
       seatsLeft > 0 ? seatsLeft + ' seats left' : 'Sold out';
 
-    document.querySelector('#tickets').max = Math.max(seatsLeft, 1);
+
 
     status.textContent = '';
     details.hidden = false;

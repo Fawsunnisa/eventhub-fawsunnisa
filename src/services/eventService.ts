@@ -26,7 +26,7 @@ export async function getEvent(id: number | string): Promise<Event> {
 
 // Create a booking
 export async function createBooking(booking: {
-  eventId: number;
+ eventId: string;
   fullName: string;
   email: string;
   tickets: number;

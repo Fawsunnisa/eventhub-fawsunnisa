@@ -9,4 +9,7 @@ export interface Event {
   category: string;
   price: number;
   image: string;
+  seatsTotal: number;
+seatsBooked: number;
+currency: string;
 }
