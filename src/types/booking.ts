@@ -2,6 +2,7 @@ export interface Booking {
   id?: number;
   fullName: string;
   email: string;
-  eventId: number;
+ eventId: string;
   tickets: number;
+  bookingDate: string;
 }
