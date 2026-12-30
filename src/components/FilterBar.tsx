@@ -1,3 +1,4 @@
+
 import type { EventFilters } from '../types/filters';
 
 interface FilterBarProps {
@@ -6,9 +7,13 @@ interface FilterBarProps {
 }
 
 function FilterBar({ filters, onFilterChange }: FilterBarProps) {
+  const selectClass =
+    'w-full rounded-lg border border-border bg-white px-3 py-3 text-sm text-ink outline-none focus:border-primary';
+
   return (
-    <div className="filter-bar">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <select
+        className={selectClass}
         value={filters.category}
         onChange={(event) =>
           onFilterChange({ ...filters, category: event.target.value })
@@ -23,6 +28,7 @@ function FilterBar({ filters, onFilterChange }: FilterBarProps) {
       </select>
 
       <select
+        className={selectClass}
         value={filters.city}
         onChange={(event) =>
           onFilterChange({ ...filters, city: event.target.value })
