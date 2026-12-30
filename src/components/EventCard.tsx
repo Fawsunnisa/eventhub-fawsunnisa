@@ -5,17 +5,28 @@ interface EventCardProps {
 }
 
 function EventCard({ event }: EventCardProps) {
+  const category = event.category.toLowerCase();
+
+  const imageClass = category.includes('workshop')
+    ? 'workshop-image'
+    : `${category}-image`;
+
   return (
     <article className="event-card">
-      <img src={event.image} alt={event.title} />
+      <div className={`event-image ${imageClass}`}>
+        <span className="ticket-icon">🎟️</span>
+        <span className="event-category">{event.category}</span>
+      </div>
 
-      <div className="event-card-content">
-        <h2>{event.title}</h2>
+      <div className="event-info">
+        <p className="event-date">{event.date} · {event.time}</p>
+        <h3>{event.title}</h3>
+        <p className="venue">{event.venue}, {event.city}</p>
         <p>{event.description}</p>
-        <p>{event.date}</p>
-        <p>{event.venue}, {event.city}</p>
-        <p>{event.category}</p>
-        <p>Price: LKR {event.price}</p>
+
+        <div className="event-price">
+          <strong>LKR {event.price}</strong>
+        </div>
       </div>
     </article>
   );
