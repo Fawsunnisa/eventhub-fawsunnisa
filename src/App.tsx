@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import type { Event } from './types/event';
+import { useState } from 'react';
 import type { EventFilters } from './types/filters';
-// @ts-ignore
-import { getEvents } from './api/eventsApi.js';
+import useEvents from './hooks/useEvents';
+
 import EventList from './components/EventList';
 import SearchInput from './components/SearchInput';
 import FilterBar from './components/FilterBar';
@@ -10,33 +9,17 @@ import EmptyState from './components/EmptyState';
 import ErrorState from './components/ErrorState';
 
 function App() {
-  const [events, setEvents] = useState<Event[]>([]);
   const [filters, setFilters] = useState<EventFilters>({
     search: '',
     category: '',
     city: '',
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
 
-  useEffect(() => {
-    getEvents()
-      .then((data: Event[]) => setEvents(data))
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const filteredEvents = events.filter((event) => {
-    const search = filters.search.toLowerCase();
-
-    return (
-      (event.title.toLowerCase().includes(search) ||
-        event.venue.toLowerCase().includes(search) ||
-        event.city.toLowerCase().includes(search)) &&
-      (!filters.category || event.category === filters.category) &&
-      (!filters.city || event.city === filters.city)
-    );
-  });
+  const {
+    events: filteredEvents,
+    loading,
+    error,
+  } = useEvents(filters);
 
   return (
     <>
@@ -53,7 +36,9 @@ function App() {
 
       <main>
         <section className="hero">
-          <p className="hero-small">WORKSHOPS · CONCERTS · MEETUPS ACROSS SRI LANKA</p>
+          <p className="hero-small">
+            WORKSHOPS · CONCERTS · MEETUPS ACROSS SRI LANKA
+          </p>
           <h1>Find something worth showing up for this weekend.</h1>
           <p className="hero-text">
             Browse local events, save the ones you like and book a seat in under a minute.
