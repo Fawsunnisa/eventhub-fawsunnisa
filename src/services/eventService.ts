@@ -14,7 +14,7 @@ export async function getEvents(): Promise<Event[]> {
 }
 
 // Get one event by ID
-export async function getEvent(id: number): Promise<Event> {
+export async function getEvent(id: number | string): Promise<Event> {
   const response = await fetch(`${API_URL}/events/${id}`);
 
   if (!response.ok) {
@@ -22,4 +22,45 @@ export async function getEvent(id: number): Promise<Event> {
   }
 
   return response.json();
+}
+
+// Create a booking
+export async function createBooking(booking: {
+  eventId: number;
+  fullName: string;
+  email: string;
+  tickets: number;
+  bookingDate: string;
+}) {
+  const response = await fetch(`${API_URL}/bookings`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(booking)
+  });
+
+  if (!response.ok) {
+    throw new Error('Booking failed');
+  }
+
+  return response.json();
+}
+
+// Update booked seats
+export async function updateEventSeats(
+  id: number | string,
+  seatsBooked: number
+) {
+  const response = await fetch(`${API_URL}/events/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ seatsBooked })
+  });
+
+  if (!response.ok) {
+    throw new Error('Unable to update seats');
+  }
 }

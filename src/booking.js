@@ -1,4 +1,8 @@
-import { createBooking, getEvent } from './api/eventsApi.js';
+import {
+  createBooking,
+  getEvent,
+  updateEventSeats
+} from './services/eventService.ts';
 
 // Get event ID from URL
 const params = new URLSearchParams(window.location.search);
@@ -43,7 +47,6 @@ form.addEventListener('submit', async function(event) {
   }
 
   try {
-    // Get the latest event information
     currentEvent = await getEvent(eventId);
 
     const seatsLeft = currentEvent.seatsTotal - currentEvent.seatsBooked;
@@ -64,36 +67,20 @@ form.addEventListener('submit', async function(event) {
 
     await createBooking(booking);
 
-    // Update available seats
-    const response = await fetch(
-      `http://localhost:3000/events/${eventId}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          seatsBooked: currentEvent.seatsBooked + tickets
-        })
-      }
+    await updateEventSeats(
+      eventId,
+      currentEvent.seatsBooked + tickets
     );
-
-    if (!response.ok) {
-      throw new Error('Unable to update seats');
-    }
 
     status.textContent =
       'Booking successful! Your seats have been reserved.';
 
     form.reset();
-
     ticketInput.max = seatsLeft - tickets;
-
     form.querySelector('button').disabled = true;
 
   } catch (error) {
-    status.textContent =
-      'Booking failed. Please try again.';
+    status.textContent = 'Booking failed. Please try again.';
   }
 });
 
