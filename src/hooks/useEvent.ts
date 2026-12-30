@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Event } from '../types/event';
 import { getEvent } from '../services/eventService';
 
-function useEvent(id: number) {
+function useEvent(id: string) {
   const [event, setEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
