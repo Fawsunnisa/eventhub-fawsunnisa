@@ -45,15 +45,20 @@ export default async function Home({ searchParams }: Props) {
       </p>
 
       <form action="/" method="GET" className="my-8 flex flex-wrap gap-3">
+        <label htmlFor="search" className="sr-only">
+  Search events, venues or cities
+</label>
         <input
+        id="search"
           type="text"
           name="search"
           placeholder="Search events, venues or cities"
           defaultValue={params.search}
           className="rounded-lg border p-3"
         />
-
+<label htmlFor="category" className="sr-only">Category</label>
         <select
+        id="category"
           name="category"
           defaultValue={category}
           className="rounded-lg border p-3"
@@ -63,8 +68,9 @@ export default async function Home({ searchParams }: Props) {
             <option key={item} value={item}>{item}</option>
           ))}
         </select>
-
+<label htmlFor="city" className="sr-only">City</label>
         <select
+        id="city"
           name="city"
           defaultValue={city}
           className="rounded-lg border p-3"
