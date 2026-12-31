@@ -2,6 +2,7 @@
 import data from '../../../data/db.json';
 import { notFound } from 'next/navigation';
 import BookingForm from '../BookingForm';
+import Image from 'next/image';
 export const instant = false;
 type Props = {
   params: Promise<{ id: string }>;
@@ -28,6 +29,13 @@ export default async function EventDetail({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-10">
+        <Image
+  src="/file.svg"
+  alt="EventHub event illustration"
+  width={800}
+  height={400}
+  className="mb-6 h-48 w-full rounded-xl object-contain"
+/>
       <a href="/" className="text-teal-700 hover:underline">
         ← Back to Events
       </a>
