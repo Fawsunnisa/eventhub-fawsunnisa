@@ -88,18 +88,23 @@ export default async function Home({ searchParams }: Props) {
       </h2>
 
       <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {events.map((event) => (
-          <article key={event.id} className="rounded-xl border p-5 shadow-sm">
-            <h3 className="text-xl font-semibold">{event.title}</h3>
-            <p className="mt-2 text-sm text-teal-700">{event.category}</p>
-            <p className="mt-2 text-gray-600">{event.venue}, {event.city}</p>
-            <p className="mt-2 text-gray-600">{event.date}</p>
-            <p className="mt-3 font-semibold">
-              {event.currency} {event.price}
-            </p>
-          </article>
-        ))}
-      </section>
+  {events.map((event) => (
+    <article
+      key={event.id}
+      className="event-card rounded-xl border p-5 shadow-sm"
+    >
+      <h3 className="text-xl font-semibold">{event.title}</h3>
+      <p className="mt-2 text-sm text-teal-700">{event.category}</p>
+      <p className="mt-2 text-gray-600">
+        {event.venue}, {event.city}
+      </p>
+      <p className="mt-2 text-gray-600">{event.date}</p>
+      <p className="mt-3 font-semibold">
+        {event.currency} {event.price}
+      </p>
+    </article>
+  ))}
+</section>
 
       {events.length === 0 && (
         <p className="mt-6 text-gray-600">
