@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details | EventHub</title>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header">
+    <a href="/" class="logo">EventHub</a>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="/">Events</a></li>
+        <li><a href="/bookings">My bookings</a></li>
+        <li><a href="/favourites">Favourites</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+
+      <p><a href="/">Home</a> / Events / Event Details</p>
+
+      <p id="event-status" role="status">Loading event...</p>
+
+      <div id="event-details" hidden>
+
+        <p class="event-date" id="event-category"></p>
+
+        <h1 id="event-title"></h1>
+
+        <p id="event-description"></p>
+
+        <div class="event-image tech-image">
+          <span class="ticket-icon" aria-hidden="true">🎟️</span>
+        </div>
+
+        <h2>About this event</h2>
+        <p id="event-about"></p>
+
+        <h2>Event details</h2>
+        <p><strong>Date:</strong> <span id="event-date"></span></p>
+        <p><strong>Time:</strong> <span id="event-time"></span></p>
+        <p><strong>Venue:</strong> <span id="event-venue"></span></p>
+        <p><strong>Category:</strong> <span id="event-category-detail"></span></p>
+
+        <aside class="host-section">
+          <div>
+            <h2>Ticket information</h2>
+            <p id="event-price"></p>
+            <p id="event-seats"></p>
+          </div>
+          <a href="#booking">Book Now</a>
+        </aside>
+
+        <section id="booking" class="section">
+          <h2>Book your tickets</h2>
+          <p>Fill in your details to reserve your seat.</p>
+
+        <div id="booking-root"></div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 EventHub. All rights reserved.</p>
+    <nav aria-label="Footer Navigation">
+      <ul>
+        <li><a href="/">Events</a></li>
+        <li><a href="/bookings">My bookings</a></li>
+        <li><a href="/contact">Contact us</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/eventDetail.js"></script>
+<script type="module" src="/src/bookingMain.tsx"></script>
+</body>
+</html>
