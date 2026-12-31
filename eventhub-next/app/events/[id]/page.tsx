@@ -1,6 +1,7 @@
 
 import data from '../../../data/db.json';
 import { notFound } from 'next/navigation';
+import BookingForm from '../BookingForm';
 export const instant = false;
 type Props = {
   params: Promise<{ id: string }>;
@@ -52,7 +53,9 @@ export default async function EventDetail({ params }: Props) {
             {event.seatsTotal - event.seatsBooked}
           </p>
         </div>
-      </div>
+            </div>
+
+      <BookingForm eventId={event.id} />
     </main>
   );
 }
