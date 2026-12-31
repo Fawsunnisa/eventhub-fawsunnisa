@@ -17,6 +17,8 @@ import FilterBar from './components/FilterBar';
 import EmptyState from './components/EmptyState';
 import ErrorState from './components/ErrorState';
 import BookingForm from './components/BookingForm';
+import FavouritesPage from './pages/FavouritesPage';
+import { useFavourites } from './context/FavouriteContext';
 
 function EventsPage({ showHero = false }: { showHero?: boolean }) {
   const [filters, setFilters] = useState<EventFilters>({
@@ -212,6 +214,8 @@ function NotFoundPage() {
 }
 
 function App() {
+  const { favourites } = useFavourites();
+
   return (
     <div className="min-h-screen bg-surface text-ink">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-[8%] py-4">
@@ -223,7 +227,7 @@ function App() {
           <ul className="flex gap-6 text-sm font-semibold text-muted">
             <li><Link to="/events">Events</Link></li>
             <li><Link to="/bookings">My bookings</Link></li>
-            <li><Link to="/favourites">Favourites</Link></li>
+            <li><Link to="/favourites">Favourites ({favourites.length})</Link></li>
           </ul>
         </nav>
       </header>
@@ -232,7 +236,7 @@ function App() {
         <Route path="/" element={<EventsPage showHero />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/events/:id" element={<EventDetailPage />} />
-        <Route path="/bookings" element={<BookingsPage />} />
+        <Route path="/bookings" element={<BookingsPage />} />`r`n        <Route path="/favourites" element={<FavouritesPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
@@ -244,3 +248,4 @@ function App() {
 }
 
 export default App;
+
