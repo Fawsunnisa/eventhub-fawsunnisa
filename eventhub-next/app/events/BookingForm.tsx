@@ -68,7 +68,11 @@ export default function BookingForm({ eventId }: { eventId: string }) {
         {pending ? 'Booking...' : 'Confirm Booking'}
       </button>
 
-      {message && <p className="text-green-700">{message}</p>}
+      {message && (
+  <p className="success-message font-medium text-green-700">
+    {message}
+  </p>
+)}
       {error && <p className="text-red-600">{error}</p>}
     </form>
   );
